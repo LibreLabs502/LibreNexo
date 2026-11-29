@@ -1,14 +1,13 @@
 from rest_framework import status
-from rest_framework.authentication import get_user_model
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from django.utils import timezone
-from .serializers import RegisterSerializer, LoginSerializer
-
-User = get_user_model()
+from .serializers import RegisterSerializer
 
 class RegisterView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
     def post(self, request):
         serializer = RegisterSerializer(data=request.data)
         if serializer.is_valid():

@@ -1,0 +1,174 @@
+Usuario
+  username
+  nombre
+  email
+  password
+  is_active
+  is_superuser
+
+Empresa
+  nombre
+  nit
+  telefono
+  direccion
+  moneda
+  is_active
+
+Membresia
+  empresa              FK → Empresa
+  usuario              FK → Usuario
+  rol                  ADMINISTRADOR | VENDEDOR | BODEGUERO
+  is_active
+
+Contacto
+  empresa              FK → Empresa
+  nombre
+  nit
+  telefono
+  email
+  direccion
+  es_cliente
+  es_proveedor
+  notas
+  is_active
+
+Categoria
+  empresa              FK → Empresa
+  nombre
+  descripcion
+  is_active
+
+Producto
+  empresa              FK → Empresa
+  categoria            FK → Categoria, opcional
+  codigo
+  nombre
+  descripcion
+  unidad
+  precio_compra        Por unidad, de referencia
+  precio_venta         Por unidad, de referencia
+  stock_minimo
+  is_active
+
+Bodega
+  empresa              FK → Empresa
+  nombre
+  direccion
+  is_active
+
+Cotizacion
+  empresa              FK → Empresa
+  cliente              FK → Contacto
+  creado_por           FK → Usuario
+  numero
+  fecha
+  fecha_vencimiento
+  estado               BORRADOR | ENVIADA | ACEPTADA | RECHAZADA | VENCIDA
+  condiciones
+  notas
+  total
+
+DetalleCotizacion
+  cotizacion           FK → Cotizacion
+  producto             FK → Producto
+  descripcion
+  cantidad
+  precio_unitario
+  subtotal
+
+Compra
+  empresa              FK → Empresa
+  proveedor            FK → Contacto
+  bodega               FK → Bodega
+  creado_por           FK → Usuario
+  numero
+  referencia_proveedor
+  fecha
+  estado               BORRADOR | RECIBIDA | CANCELADA
+  notas
+  total
+
+DetalleCompra
+  compra               FK → Compra
+  producto             FK → Producto
+  descripcion
+  cantidad
+  costo_unitario
+  subtotal
+
+Lote
+  empresa              FK → Empresa
+  producto             FK → Producto
+  bodega               FK → Bodega
+  detalle_compra       FK → DetalleCompra, opcional
+  codigo
+  cantidad_inicial
+  costo_total
+  precio_venta         Por unidad
+  fecha_ingreso
+  notas
+
+Venta
+  empresa              FK → Empresa
+  cliente              FK → Contacto, opcional
+  cotizacion           FK → Cotizacion, opcional
+  bodega               FK → Bodega
+  creado_por           FK → Usuario
+  numero
+  fecha
+  estado               BORRADOR | CONFIRMADA | ENTREGADA | CANCELADA
+  notas
+  total
+
+DetalleVenta
+  venta                FK → Venta
+  producto             FK → Producto
+  lote                 FK → Lote
+  descripcion
+  cantidad
+  precio_unitario
+  subtotal
+
+MovimientoInventario
+  lote                 FK → Lote
+  detalle_venta        FK → DetalleVenta, opcional
+  creado_por           FK → Usuario
+  tipo                 ENTRADA | SALIDA | AJUSTE
+  cantidad             Positiva para entrada; negativa para salida
+  fecha
+  motivo
+
+Pago
+  empresa              FK → Empresa
+  venta                FK → Venta, opcional
+  compra               FK → Compra, opcional
+  creado_por           FK → Usuario
+  tipo                 PAGO | REEMBOLSO
+  monto
+  metodo               EFECTIVO | TRANSFERENCIA | TARJETA | OTRO
+  fecha
+  referencia
+  estado               REGISTRADO | ANULADO
+
+
+
+CRM models
+
+Oportunidad
+  empresa              FK → Empresa
+  cliente              FK → Contacto
+  responsable          FK → Usuario
+  titulo
+  etapa                NUEVA | CONTACTADA | COTIZADA | GANADA | PERDIDA
+  monto_estimado
+  fecha_cierre_estimada
+  motivo_perdida
+  notas
+
+Seguimiento
+  oportunidad          FK → Oportunidad
+  responsable          FK → Usuario
+  tipo                 LLAMADA | MENSAJE | REUNION | TAREA
+  descripcion
+  fecha_programada
+  fecha_completado      Opcional
