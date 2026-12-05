@@ -6,9 +6,11 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 User = get_user_model()
 
+
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, trim_whitespace=False)
-    confirm_password= serializers.CharField(write_only=True, trim_whitespace=False)
+    confirm_password = serializers.CharField(write_only=True, trim_whitespace=False)
+
     class Meta:
         model = User
         fields = ["username", "email", "password", "confirm_password", "full_name"]
@@ -19,7 +21,11 @@ class RegisterSerializer(serializers.ModelSerializer):
 
         if password != confirm_password:
             raise serializers.ValidationError({"error": "Las contraseñas no coinciden"})
-        user = User(username=attrs.get("username", ""), email=attrs.get("email", ""), full_name=attrs.get("full_name", ""))
+        user = User(
+            username=attrs.get("username", ""),
+            email=attrs.get("email", ""),
+            full_name=attrs.get("full_name", ""),
+        )
         try:
             validate_password(password, user=user)
         except DjangoValidationError as exc:
@@ -29,6 +35,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         validated_data.pop("confirm_password")
         return User.objects.create_user(**validated_data)
+
 
 class LoginSerializer(TokenObtainPairSerializer):
     pass
