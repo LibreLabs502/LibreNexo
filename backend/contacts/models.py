@@ -7,7 +7,7 @@ class Contact(models.Model):
         supplier = "SUPPLIER"
         both = "BOTH", "Customer and Supplier"
 
-    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="contatc")
+    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name="contacts")
     full_name = models.CharField(max_length=200)
     nit = models.CharField(max_length=20, blank=True)
     phone_number = models.CharField(max_length=20)
