@@ -23,4 +23,5 @@ urlpatterns = [
     path("auth/", include("accounts.urls")),
     path("companies/", include("companies.urls")),
     path("contacts/", include("contacts.urls")),
+    path("catalog/", include("catalog.urls")),
 ]

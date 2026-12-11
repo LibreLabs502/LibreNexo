@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'accounts',
     'companies',
     'contacts',
+    'catalog',
     'rest_framework',
 ]
 
