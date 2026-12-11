@@ -43,4 +43,10 @@ class PurchaseView(viewsets.ModelViewSet):
         company_id = self._company_id(serializer.validated_data, serializer.instance)
         if company_id not in self._user_company_ids():
             raise PermissionDenied("You are not a member of the given company.")
-        serializer.save()
+        purchase = serializer.save()
+        # When a purchase is marked as received, register its inbound stock.
+        # receive_purchase is idempotent, so repeated saves never duplicate it.
+        if purchase.status == Purchase.Status.RECEIVED:
+            from inventory.services import receive_purchase
+
+            receive_purchase(purchase, self.request.user)
