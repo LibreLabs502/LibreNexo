@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'quotations',
     'purchases',
     'inventory',
+    'sales',
     'rest_framework',
 ]
 

@@ -69,6 +69,13 @@ class InventoryMovement(models.Model):
     lot = models.ForeignKey(
         Lot, on_delete=models.CASCADE, related_name="movements"
     )
+    sale_item = models.ForeignKey(
+        "sales.SaleItem",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="inventory_movements",
+    )
     created_by = models.ForeignKey(
         User, on_delete=models.PROTECT, related_name="inventory_movements"
     )
