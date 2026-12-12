@@ -5,6 +5,8 @@ Usuario
   password
   is_active
   is_superuser
+  created_at
+  updated_at
 
 Empresa
   nombre
@@ -13,12 +15,16 @@ Empresa
   direccion
   moneda
   is_active
+  created_at
+  updated_at
 
 Membresia
   empresa              FK → Empresa
   usuario              FK → Usuario
   rol                  ADMINISTRADOR | VENDEDOR | BODEGUERO
   is_active
+  created_at
+  updated_at
 
 Contacto
   empresa              FK → Empresa
@@ -31,12 +37,16 @@ Contacto
   es_proveedor
   notas
   is_active
+  created_at
+  updated_at
 
 Categoria
   empresa              FK → Empresa
   nombre
   descripcion
   is_active
+  created_at
+  updated_at
 
 Producto
   empresa              FK → Empresa
@@ -49,12 +59,16 @@ Producto
   precio_venta         Por unidad, de referencia
   stock_minimo
   is_active
+  created_at
+  updated_at
 
 Bodega
   empresa              FK → Empresa
   nombre
   direccion
   is_active
+  created_at
+  updated_at
 
 Cotizacion
   empresa              FK → Empresa
@@ -67,6 +81,8 @@ Cotizacion
   condiciones
   notas
   total
+  created_at
+  updated_at
 
 DetalleCotizacion
   cotizacion           FK → Cotizacion
@@ -75,6 +91,8 @@ DetalleCotizacion
   cantidad
   precio_unitario
   subtotal
+  created_at
+  updated_at
 
 Compra
   empresa              FK → Empresa
@@ -87,6 +105,8 @@ Compra
   estado               BORRADOR | RECIBIDA | CANCELADA
   notas
   total
+  created_at
+  updated_at
 
 DetalleCompra
   compra               FK → Compra
@@ -95,6 +115,8 @@ DetalleCompra
   cantidad
   costo_unitario
   subtotal
+  created_at
+  updated_at
 
 Lote
   empresa              FK → Empresa
@@ -107,6 +129,8 @@ Lote
   precio_venta         Por unidad
   fecha_ingreso
   notas
+  created_at
+  updated_at
 
 Venta
   empresa              FK → Empresa
@@ -119,6 +143,8 @@ Venta
   estado               BORRADOR | CONFIRMADA | ENTREGADA | CANCELADA
   notas
   total
+  created_at
+  updated_at
 
 DetalleVenta
   venta                FK → Venta
@@ -128,6 +154,8 @@ DetalleVenta
   cantidad
   precio_unitario
   subtotal
+  created_at
+  updated_at
 
 MovimientoInventario
   lote                 FK → Lote
@@ -137,6 +165,8 @@ MovimientoInventario
   cantidad             Positiva para entrada; negativa para salida
   fecha
   motivo
+  created_at
+  updated_at
 
 Pago
   empresa              FK → Empresa
@@ -149,10 +179,8 @@ Pago
   fecha
   referencia
   estado               REGISTRADO | ANULADO
-
-
-
-CRM models
+  created_at
+  updated_at
 
 Oportunidad
   empresa              FK → Empresa
@@ -164,6 +192,8 @@ Oportunidad
   fecha_cierre_estimada
   motivo_perdida
   notas
+  created_at
+  updated_at
 
 Seguimiento
   oportunidad          FK → Oportunidad
@@ -172,3 +202,5 @@ Seguimiento
   descripcion
   fecha_programada
   fecha_completado      Opcional
+  created_at
+  updated_at
